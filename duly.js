@@ -2,6 +2,9 @@ const video = document.querySelector('.demo-video');
 const playback = document.querySelector('.demo-toggle');
 const playbackLabel = playback.querySelector('span');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const sources = video.querySelectorAll('source');
+const connection = navigator.connection;
+let demoInView = false;
 
 function syncPlaybackControl() {
     playbackLabel.textContent = video.paused ? 'Play demo' : 'Pause demo';
@@ -9,12 +12,21 @@ function syncPlaybackControl() {
 }
 
 function playDemo() {
+    if (!sources[0].hasAttribute('src')) {
+        const phone = window.matchMedia('(max-width: 767px)').matches;
+        for (const source of sources) {
+            source.src = phone ? source.dataset.phoneSrc : source.dataset.src;
+        }
+        video.load();
+    }
     video.play().catch(syncPlaybackControl);
 }
 
-function applyMotionPreference() {
-    if (reducedMotion.matches) video.pause();
-    else playDemo();
+function maybeAutoplay() {
+    if (!demoInView || document.readyState !== 'complete' || document.hidden) return;
+    if (reducedMotion.matches || connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType)) return;
+    // Once playback has been requested, leave subsequent play/pause choices to the visitor.
+    if (!sources[0].hasAttribute('src')) playDemo();
 }
 
 playback.hidden = false;
@@ -24,8 +36,20 @@ playback.addEventListener('click', () => {
     if (video.paused) playDemo();
     else video.pause();
 });
-reducedMotion.addEventListener('change', applyMotionPreference);
-applyMotionPreference();
+reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) video.pause();
+    else maybeAutoplay();
+});
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+        demoInView = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+        maybeAutoplay();
+    }, { threshold: 0.1 });
+    observer.observe(video);
+}
+window.addEventListener('load', maybeAutoplay, { once: true });
+document.addEventListener('visibilitychange', maybeAutoplay);
+connection?.addEventListener('change', maybeAutoplay);
 
 async function syncRelease() {
     try {

@@ -8,11 +8,12 @@
     <meta name="theme-color" content="#16171a">
     <link rel="canonical" href="./">
     <link rel="icon" type="image/png" href="./assets/icon.png">
+    <link rel="preload" as="image" href="./assets/demo-poster.webp?v=5" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=Inter:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="./duly.css?v=33">
-    <script src="./duly.js?v=5" defer></script>
+    <script src="./duly.js?v=6" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -70,15 +71,15 @@
                 </span>
             </div>
             <figure class="demo" aria-label="Duly dictation demo">
-                <video class="demo-video" width="1920" height="1080" poster="./assets/demo-poster.webp?v=4"
+                <video class="demo-video" width="1440" height="810" poster="./assets/demo-poster.webp?v=5"
                        preload="none" muted loop playsinline disablepictureinpicture disableremoteplayback
                        aria-label="Duly dictating a Codex prompt, a LinkedIn comment, and a chat reply on a Mac">
-                    <source src="./assets/demo.webm?v=4" type='video/webm; codecs="vp9"'>
-                    <source src="./assets/demo.mp4?v=4" type="video/mp4">
-                    <a href="./assets/demo.mp4?v=4">Watch the Duly demo</a>
+                    <source data-src="./assets/demo.webm?v=5" data-phone-src="./assets/demo-phone.webm?v=5" type='video/webm; codecs="vp9"'>
+                    <source data-src="./assets/demo.mp4?v=5" data-phone-src="./assets/demo-phone.mp4?v=5" type="video/mp4">
+                    <a href="./assets/demo.mp4?v=5">Watch the Duly demo</a>
                 </video>
                 <button class="demo-toggle" type="button" hidden><span>Play demo</span></button>
-                <noscript><a class="demo-fallback" href="./assets/demo.webm?v=4">Watch the Duly demo</a></noscript>
+                <noscript><a class="demo-fallback" href="./assets/demo.mp4?v=5">Watch the Duly demo</a></noscript>
             </figure>
         </div>
 
