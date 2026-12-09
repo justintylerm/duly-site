@@ -306,7 +306,6 @@ summary::after {
 }
 
 summary:focus-visible { outline-offset: -4px; }
-details[open] > summary { padding-bottom: 8px; }
 details[open] > summary::after { background-image: url("./assets/collapse.svg?v=2"); }
 .faq-list p { padding: 0 20px 16px; }
 
@@ -314,6 +313,7 @@ details[open] > summary::after { background-image: url("./assets/collapse.svg?v=
     @supports selector(details::details-content) {
         .faq-list details::details-content {
             display: grid;
+            align-items: start;
             grid-template-rows: minmax(0, 0fr);
             overflow: hidden;
             /* Keep the answer measurable while the closing track shrinks in Safari. */
@@ -326,8 +326,6 @@ details[open] > summary::after { background-image: url("./assets/collapse.svg?v=
             grid-template-rows: minmax(0, 1fr);
             visibility: visible;
         }
-
-        .faq-list summary { transition: padding-bottom 220ms ease; }
     }
 }
 
