@@ -32,9 +32,8 @@ button { font: inherit; }
 }
 
 .github {
-    justify-self: start;
+    justify-self: end;
     gap: 6.5px;
-    padding-left: 2.5px;
     color: var(--muted);
     font-size: 14px;
     font-weight: 500;
@@ -53,7 +52,7 @@ button { font: inherit; }
 }
 
 .version {
-    justify-self: end;
+    justify-self: start;
     display: grid;
     place-items: center;
     border-radius: 16px;
@@ -63,9 +62,11 @@ button { font: inherit; }
 }
 
 .version > span { grid-area: 1 / 1; }
+.version-number { text-underline-offset: 3px; }
+.version:is(:hover, :focus-visible) .version-number { text-decoration: underline; }
 
 .waveform {
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     gap: 1.6px;
@@ -81,9 +82,38 @@ button { font: inherit; }
     background-color: #bdbdc1;
 }
 
-.version-number { opacity: 0; }
-.version:is(:hover, :focus-visible) .waveform i { opacity: 0; }
-.version:is(:hover, :focus-visible) .version-number { opacity: 1; }
+@media (min-width: 768px) and (hover: hover) {
+    .waveform { display: flex; }
+    .version-number { opacity: 0; }
+    .version:is(:hover, :focus-visible) .waveform { opacity: 0; }
+    .version:is(:hover, :focus-visible) .version-number { opacity: 1; }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .waveform { transition: opacity 160ms ease-out; }
+        .version-number { transition: opacity 120ms ease-out; }
+
+        .version:is(:hover, :focus-visible) .waveform {
+            transition: opacity 160ms ease-in 250ms;
+        }
+
+        .version:is(:hover, :focus-visible) .waveform i {
+            animation: waveform-pulse 330ms ease-in-out var(--beat-delay, 0ms);
+        }
+
+        .waveform i:nth-child(3n + 1) { --beat-delay: 40ms; }
+        .waveform i:nth-child(3n + 2) { --beat-delay: 80ms; }
+
+        .version:is(:hover, :focus-visible) .version-number {
+            transition: opacity 180ms ease-out 310ms;
+        }
+    }
+}
+
+@keyframes waveform-pulse {
+    0%, 100% { transform: scaleY(1); }
+    35% { transform: scaleY(1.8); }
+    70% { transform: scaleY(.6); }
+}
 
 main {
     width: min(1104px, calc(100% - 128px));
@@ -272,13 +302,34 @@ summary::after {
     flex: none;
     width: 24px;
     height: 24px;
-    background: center / contain no-repeat url("./assets/expand.svg");
+    background: center / contain no-repeat url("./assets/expand.svg?v=2");
 }
 
 summary:focus-visible { outline-offset: -4px; }
 details[open] > summary { padding-bottom: 8px; }
-details[open] > summary::after { background-image: url("./assets/collapse.svg"); }
+details[open] > summary::after { background-image: url("./assets/collapse.svg?v=2"); }
 .faq-list p { padding: 0 20px 16px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports selector(details::details-content) {
+        .faq-list details::details-content {
+            display: grid;
+            grid-template-rows: minmax(0, 0fr);
+            overflow: hidden;
+            /* Keep the answer measurable while the closing track shrinks in Safari. */
+            content-visibility: visible;
+            visibility: hidden;
+            transition: grid-template-rows 220ms ease, visibility 220ms;
+        }
+
+        .faq-list details[open]::details-content {
+            grid-template-rows: minmax(0, 1fr);
+            visibility: visible;
+        }
+
+        .faq-list summary { transition: padding-bottom 220ms ease; }
+    }
+}
 
 footer {
     min-height: 96px;
@@ -296,9 +347,6 @@ footer {
 
 @media (width < 768px) {
     .site-header { padding: 20px 16px; }
-    .waveform { display: none; }
-    .version-number { opacity: 1; }
-    .version:hover { text-decoration: underline; }
     main { width: calc(100% - 40px); }
 
     .hero { padding-block: 48px 32px; }
