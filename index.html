@@ -10,24 +10,12 @@
     <link rel="icon" type="image/png" href="./assets/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
-    <link rel="stylesheet" href="./duly.css?v=4">
-    <script src="./duly.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="./duly.css?v=33">
+    <script src="./duly.js?v=5" defer></script>
 </head>
 <body>
     <header class="site-header">
-        <a class="version" href="https://github.com/justintylerm/duly/releases/tag/v1.10.3" aria-label="Release notes for Duly version 1.10.3">
-            <span class="waveform" aria-hidden="true">
-                <i style="height:3px"></i><i style="height:4px"></i><i style="height:6px"></i>
-                <i style="height:7px"></i><i style="height:5px"></i><i style="height:4px"></i>
-                <i style="height:2px"></i><i style="height:4px"></i><i style="height:6px"></i>
-                <i style="height:9px"></i><i style="height:12px"></i><i style="height:13px"></i>
-                <i style="height:9px"></i><i style="height:7px"></i><i style="height:4px"></i>
-                <i style="height:2px"></i><i style="height:3px"></i><i style="height:4px"></i>
-                <i style="height:5px"></i><i style="height:5px"></i><i style="height:4px"></i>
-            </span>
-            <span class="version-number">v1.10.3</span>
-        </a>
         <div class="brand">
             <img src="./assets/brand-icon.png" alt="" width="34" height="34">
             Duly
@@ -51,17 +39,48 @@
             </div>
         </section>
 
-        <figure class="demo" aria-label="Duly dictation demo">
-            <video class="demo-video" width="1920" height="1080" poster="./assets/demo-poster.webp?v=3"
-                   preload="none" muted loop playsinline disablepictureinpicture disableremoteplayback
-                   aria-label="Duly transcribes speech into a note on a Mac">
-                <source src="./assets/demo.webm?v=3" type='video/webm; codecs="vp9"'>
-                <source src="./assets/demo.mp4?v=3" type="video/mp4">
-                <a href="./assets/demo.mp4?v=3">Watch the Duly demo</a>
-            </video>
-            <button class="demo-toggle" type="button" hidden><span>Play demo</span></button>
-            <noscript><a class="demo-fallback" href="./assets/demo.webm?v=3">Watch the Duly demo</a></noscript>
-        </figure>
+        <div class="demo-section">
+            <div class="demo-note">
+                <span class="handwritten">Watch it work.</span>
+                <svg class="ink-arrow" aria-hidden="true" viewBox="0 0 40 60">
+                    <path d="M6 3C23 9 34 30 23 52M20 43l2.7 10.2c3.2-1.9 7.2-3.7 11-4.9"/>
+                </svg>
+                <span class="waveform" aria-hidden="true">
+                    <i style="--sample: 0; --still: 3px"></i>
+                    <i style="--sample: 1; --still: 4px"></i>
+                    <i style="--sample: 2; --still: 6px"></i>
+                    <i style="--sample: 3; --still: 8px"></i>
+                    <i style="--sample: 4; --still: 7px"></i>
+                    <i style="--sample: 5; --still: 5px"></i>
+                    <i style="--sample: 6; --still: 4px"></i>
+                    <i style="--sample: 7; --still: 5px"></i>
+                    <i style="--sample: 8; --still: 8px"></i>
+                    <i style="--sample: 9; --still: 12px"></i>
+                    <i style="--sample: 10; --still: 16px"></i>
+                    <i style="--sample: 11; --still: 14px"></i>
+                    <i style="--sample: 12; --still: 11px"></i>
+                    <i style="--sample: 13; --still: 8px"></i>
+                    <i style="--sample: 14; --still: 6px"></i>
+                    <i style="--sample: 15; --still: 5px"></i>
+                    <i style="--sample: 16; --still: 6px"></i>
+                    <i style="--sample: 17; --still: 8px"></i>
+                    <i style="--sample: 18; --still: 7px"></i>
+                    <i style="--sample: 19; --still: 5px"></i>
+                    <i style="--sample: 20; --still: 3px"></i>
+                </span>
+            </div>
+            <figure class="demo" aria-label="Duly dictation demo">
+                <video class="demo-video" width="1920" height="1080" poster="./assets/demo-poster.webp?v=3"
+                       preload="none" muted loop playsinline disablepictureinpicture disableremoteplayback
+                       aria-label="Duly transcribes speech into a note on a Mac">
+                    <source src="./assets/demo.webm?v=3" type='video/webm; codecs="vp9"'>
+                    <source src="./assets/demo.mp4?v=3" type="video/mp4">
+                    <a href="./assets/demo.mp4?v=3">Watch the Duly demo</a>
+                </video>
+                <button class="demo-toggle" type="button" hidden><span>Play demo</span></button>
+                <noscript><a class="demo-fallback" href="./assets/demo.webm?v=3">Watch the Duly demo</a></noscript>
+            </figure>
+        </div>
 
         <ul class="features" aria-label="Duly features">
             <li class="feature-card">
@@ -83,45 +102,87 @@
 
         <section class="faq" aria-labelledby="faq-title">
             <h2 id="faq-title">Frequently asked questions</h2>
-            <div class="faq-list">
-                <details open>
-                    <summary>Is Duly free?</summary>
-                    <p>Yes. Duly is free voice typing for Mac, and it doesn't require an account.</p>
-                </details>
-                <details>
-                    <summary>Does Duly work offline?</summary>
-                    <p>Yes. After a one-time speech model download, Duly turns your speech into text on your Mac and works without an internet connection, even in airplane mode. Duly only goes online to download the model and to check GitHub for updates.</p>
-                </details>
-                <details>
-                    <summary>Does Duly work on Intel Macs?</summary>
-                    <p>No. Duly runs only on Apple silicon Macs (M1 or later) with macOS 13 or later.</p>
-                </details>
-                <details>
-                    <summary>Is Duly private? Does it save my audio?</summary>
-                    <p>Yes, it's private, and it doesn't save your audio. Duly transcribes on your Mac, never saves recordings to disk, and never sends your audio anywhere. It has no accounts, analytics, or tracking.</p>
-                </details>
-                <details>
-                    <summary>How does Duly work?</summary>
-                    <p>Choose a shortcut during setup, then use it in two ways. With Press to start and stop, press it to record and press it again to paste at your cursor. With Hold to talk, hold it while you speak and release it to paste. A recording stops at 10 minutes, and its transcript goes to your clipboard.</p>
-                </details>
-                <details>
-                    <summary>Which speech models does Duly use, and can I switch them?</summary>
-                    <p>Duly uses Cohere Transcribe 2 Nano, Cohere Transcribe 2, and NVIDIA Parakeet speech models, and you can switch models in Settings. English starts with Cohere Transcribe 2 Nano, and the models available depend on your dictation language.</p>
-                </details>
-                <details>
-                    <summary>How many languages does Duly support?</summary>
-                    <p>Duly supports up to 30 languages across its speech models. You choose your dictation language in Settings, and if the new language uses a model you already have, the switch is immediate.</p>
-                </details>
-                <details>
-                    <summary>How big is the Duly download?</summary>
-                    <p>The Duly installer is 14 MB. On first open, Duly downloads a speech model for your language, which is a one-time download of 335 MB to 1.40 GB depending on the model.</p>
-                </details>
+            <div class="faq-answers">
+                <span class="faq-note handwritten"><span>Yep, really free.</span>
+                    <svg class="ink-arrow" aria-hidden="true" viewBox="0 0 56 57">
+                        <path class="faq-arrow-wide" d="M39 3c6 7.4 9.2 19.5 1.5 30.4C34.6 42 24.2 47.4 12 49.3m6.1-9.2-7.5 9.6c4 .8 8.7 1.1 13 1.1"/>
+                        <path class="faq-arrow-mobile" d="M8 8C28 16 45 38 31 62 M29.5 49L31 62L43 56.9"/>
+                    </svg>
+                </span>
+                <div class="faq-list">
+                    <details open>
+                        <summary>Is Duly free?</summary>
+                        <p>Yes. Duly is free voice typing for Mac, and it doesn't require an account. There are no hidden caps either.</p>
+                    </details>
+                    <details>
+                        <summary>Does Duly work offline?</summary>
+                        <p>Yes. After a one-time speech model download, Duly turns your speech into text on your Mac and works without an internet connection, even in airplane mode. Duly only goes online to download the model and to check GitHub for updates.</p>
+                    </details>
+                    <details>
+                        <summary>Does Duly work on Intel Macs?</summary>
+                        <p>No. Duly runs only on Apple silicon Macs (M1 or later) with macOS 13 or later.</p>
+                    </details>
+                    <details>
+                        <summary>Is Duly private? Does it save my audio?</summary>
+                        <p>Yes, it's private, and it doesn't save your audio. Duly transcribes on your Mac, never saves recordings to disk, and never sends your audio anywhere. It has no accounts, analytics, or tracking.</p>
+                    </details>
+                    <details>
+                        <summary>How does Duly work?</summary>
+                        <p>Choose a shortcut during setup, then use it in two ways. With Press to start and stop, press it to record and press it again to paste at your cursor. With Hold to talk, hold it while you speak and release it to paste. A recording stops at 10 minutes, and its transcript goes to your clipboard.</p>
+                    </details>
+                    <details>
+                        <summary>Which speech models does Duly use, and can I switch them?</summary>
+                        <p>Duly uses Cohere Transcribe 2 Nano, Cohere Transcribe 2, and NVIDIA Parakeet speech models, and you can switch models in Settings. English starts with Cohere Transcribe 2 Nano, and the models available depend on your dictation language.</p>
+                    </details>
+                    <details id="faq-languages">
+                        <summary>How many languages does Duly support?</summary>
+                        <div>
+                            <p>Duly supports up to 30 languages across its speech models. You choose your dictation language in Settings, and if the new language uses a model you already have, the switch is immediate.</p>
+                            <ul class="language-list" role="list" aria-label="Supported dictation languages">
+                                <li>Arabic</li>
+                                <li>Bulgarian</li>
+                                <li>Chinese</li>
+                                <li>Croatian</li>
+                                <li>Czech</li>
+                                <li>Danish</li>
+                                <li>Dutch</li>
+                                <li>English</li>
+                                <li>Estonian</li>
+                                <li>Finnish</li>
+                                <li>French</li>
+                                <li>German</li>
+                                <li>Greek</li>
+                                <li>Hungarian</li>
+                                <li>Italian</li>
+                                <li>Japanese</li>
+                                <li>Korean</li>
+                                <li>Latvian</li>
+                                <li>Lithuanian</li>
+                                <li>Maltese</li>
+                                <li>Polish</li>
+                                <li>Portuguese</li>
+                                <li>Romanian</li>
+                                <li>Russian</li>
+                                <li>Slovak</li>
+                                <li>Slovenian</li>
+                                <li>Spanish</li>
+                                <li>Swedish</li>
+                                <li>Ukrainian</li>
+                                <li>Vietnamese</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>How big is the Duly download?</summary>
+                        <p>The Duly installer is 14 MB. On first open, Duly downloads a speech model for your language, which is a one-time download of 335 MB to 1.40 GB depending on the model.</p>
+                    </details>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer>
-        <a class="maker" target="_blank" rel="noopener" href="https://github.com/justintylerm">
+    <footer id="footer">
+        <a class="maker" target="_blank" rel="noopener" href="https://justinmartin.wiki/">
             <img src="./assets/brand-icon.png" alt="" width="34" height="34">
             by @justintylerm
         </a>

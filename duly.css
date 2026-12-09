@@ -18,6 +18,22 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 :focus-visible { outline: 2px solid #9fc8ff; outline-offset: 4px; }
 
+@media (pointer: fine) and (forced-colors: none) {
+    :root { --scroll-thumb: color-mix(in srgb, var(--muted) 56%, var(--surface)); }
+
+    :root::-webkit-scrollbar { width: 13px; height: 13px; }
+    :root::-webkit-scrollbar-track { background: var(--surface); }
+    :root::-webkit-scrollbar-thumb {
+        border: 3px solid transparent;
+        border-radius: 999px;
+        background: var(--scroll-thumb) padding-box;
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        :root { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) var(--surface); }
+    }
+}
+
 .site-header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -44,6 +60,7 @@ button { font: inherit; }
 .github:hover, .maker:hover { color: var(--text); text-decoration: underline; }
 
 .brand {
+    grid-column: 2;
     gap: 8px;
     font-size: 21px;
     font-weight: 600;
@@ -51,68 +68,52 @@ button { font: inherit; }
     letter-spacing: -.03em;
 }
 
-.version {
-    justify-self: start;
-    display: grid;
-    place-items: center;
-    border-radius: 16px;
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--muted);
-}
-
-.version > span { grid-area: 1 / 1; }
-.version-number { text-underline-offset: 3px; }
-.version:is(:hover, :focus-visible) .version-number { text-decoration: underline; }
-
 .waveform {
-    display: none;
+    position: absolute;
+    left: 0;
+    top: 38px;
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 1.6px;
     width: 108px;
     height: 32px;
+    contain: layout;
     border: 1px solid var(--edge);
-    border-radius: inherit;
+    border-radius: 16px;
+    transform: translateX(-7%) rotate(-10deg);
 }
 
 .waveform i {
     width: 2.2px;
+    height: var(--still);
     border-radius: 1.1px;
     background-color: #bdbdc1;
 }
 
-@media (min-width: 768px) and (hover: hover) {
-    .waveform { display: flex; }
-    .version-number { opacity: 0; }
-    .version:is(:hover, :focus-visible) .waveform { opacity: 0; }
-    .version:is(:hover, :focus-visible) .version-number { opacity: 1; }
-
-    @media (prefers-reduced-motion: no-preference) {
-        .waveform { transition: opacity 160ms ease-out; }
-        .version-number { transition: opacity 120ms ease-out; }
-
-        .version:is(:hover, :focus-visible) .waveform {
-            transition: opacity 160ms ease-in 250ms;
-        }
-
-        .version:is(:hover, :focus-visible) .waveform i {
-            animation: waveform-pulse 330ms ease-in-out var(--beat-delay, 0ms);
-        }
-
-        .waveform i:nth-child(3n + 1) { --beat-delay: 40ms; }
-        .waveform i:nth-child(3n + 2) { --beat-delay: 80ms; }
-
-        .version:is(:hover, :focus-visible) .version-number {
-            transition: opacity 180ms ease-out 310ms;
-        }
+@media (prefers-reduced-motion: no-preference) {
+    .waveform i {
+        animation: speech-wave 3.1s ease-in-out infinite;
+        /* Like the app, the bar on the right leads its neighbor by one 40ms sample. */
+        animation-delay: calc(var(--sample) * -40ms);
     }
 }
 
-@keyframes waveform-pulse {
-    0%, 100% { transform: scaleY(1); }
-    35% { transform: scaleY(1.8); }
-    70% { transform: scaleY(.6); }
+@keyframes speech-wave {
+    0%, 13%, 52%, 55%, 95%, 100% { height: 2.2px; }
+    5% { height: 12px; }
+    18% { height: 10px; }
+    23% { height: 5px; }
+    30% { height: 17px; }
+    38% { height: 5px; }
+    43% { height: 13px; }
+    60% { height: 10px; }
+    64% { height: 7px; }
+    69% { height: 15px; }
+    75% { height: 6px; }
+    79% { height: 10px; }
+    85% { height: 4px; }
+    89% { height: 6px; }
 }
 
 main {
@@ -143,9 +144,9 @@ h1 span { display: block; }
 
 .blue-glass {
     background: #1976e8;
-    border: 1px solid rgb(255 255 255 / 22%);
     border-radius: 11px;
-    box-shadow: inset 0 1px 2px rgb(255 255 255 / 24%),
+    box-shadow: inset 0 0 0 .75px rgb(255 255 255 / 22%),
+                inset 0 1px 2px rgb(255 255 255 / 24%),
                 inset 0 -2px 4px rgb(0 0 0 / 20%), 0 3px 5px rgb(25 118 232 / 16%);
 }
 
@@ -161,7 +162,8 @@ h1 span { display: block; }
     vertical-align: top;
 }
 
-.download img { width: 17.82px; height: 22.91px; }
+/* The leaf lifts the mark's bounds above its visual center. Align the fruit with the label. */
+.download img { width: 17.82px; height: 22.91px; transform: translateY(-1.25px); }
 .download:hover { background-color: #207ff3; }
 .download:active { background-color: #1267ce; }
 
@@ -172,6 +174,68 @@ h1 span { display: block; }
     line-height: 21px;
     letter-spacing: -.005em;
 }
+
+.demo-section, .faq-answers { position: relative; }
+
+.handwritten {
+    color: #c9c7c1;
+    font: 500 22px/1 "Caveat", cursive;
+    white-space: nowrap;
+}
+
+.ink-arrow {
+    position: absolute;
+    fill: none;
+    stroke: #c9c7c1;
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+@media (width >= 768px) {
+    .demo-note {
+        position: absolute;
+        bottom: calc(100% + 20px);
+        left: -45px;
+        width: 165px;
+        height: 72px;
+    }
+
+    .demo-note .handwritten {
+        position: absolute;
+        left: 10px;
+        top: -3%;
+        font-size: 21px;
+        transform: rotate(-6deg);
+    }
+
+    .demo-note .ink-arrow {
+        left: 120px;
+        top: 11px;
+        width: 38px;
+        height: 57px;
+    }
+}
+
+.faq-note {
+    position: absolute;
+    right: max(-48px, -4vw);
+    bottom: calc(100% + 6px);
+    width: 138px;
+    height: 57px;
+    transform: rotate(-6deg);
+    pointer-events: none;
+}
+
+.faq-note .ink-arrow {
+    top: 22px;
+    right: 18px;
+    width: 56px;
+    height: 57px;
+}
+
+.faq-arrow-mobile { display: none; }
 
 .demo {
     position: relative;
@@ -249,7 +313,7 @@ h1 span { display: block; }
     letter-spacing: -.024em;
 }
 
-.feature-card p, .faq-list p {
+.feature-card p, .faq-list p, .language-list {
     color: var(--muted);
     font-size: 16px;
     line-height: 25px;
@@ -308,6 +372,13 @@ summary::after {
 summary:focus-visible { outline-offset: -4px; }
 details[open] > summary::after { background-image: url("./assets/collapse.svg?v=2"); }
 .faq-list p { padding: 0 20px 16px; }
+.language-list {
+    columns: 3 6.5rem;
+    column-gap: 16px;
+    list-style: none;
+    padding: 0 20px 16px;
+}
+.language-list li { break-inside: avoid; }
 
 @media (prefers-reduced-motion: no-preference) {
     @supports selector(details::details-content) {
@@ -332,8 +403,8 @@ details[open] > summary::after { background-image: url("./assets/collapse.svg?v=
 footer {
     min-height: 96px;
     padding: 24px 16px;
-    border-top: 1px solid var(--divider);
     text-align: center;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 10%) 36% 64%, transparent) top / 100% 1px no-repeat;
 }
 
 .maker {
@@ -345,18 +416,54 @@ footer {
 
 @media (width < 768px) {
     .site-header { padding: 20px 16px; }
+    .site-header .github, .waveform { display: none; }
     main { width: calc(100% - 40px); }
 
-    .hero { padding-block: 48px 32px; }
+    .hero { padding-block: 48px 24px; }
     h1 { font-size: clamp(36px, 11.54vw, 45px); line-height: 1.0444; }
     .lead { margin-top: 12px; font-size: 16px; line-height: 25px; }
     .download-group { margin-top: 24px; }
     .download { width: min(224px, 100%); min-height: 50px; font-size: 16px; line-height: 22px; }
-    .download img { width: 14px; height: 18px; }
+    .download img { width: 14px; height: 18px; transform: translateY(-.5px); }
     .requirements { margin-top: 8px; }
     .demo { aspect-ratio: 16 / 9; }
 
     .features { grid-template-columns: 1fr; gap: 12px; margin-top: 40px; }
-    .faq { grid-template-columns: 1fr; gap: 24px; padding-block: 48px; }
-    .faq > h2 { font-size: 30px; line-height: 34px; }
+    .faq { grid-template-columns: 1fr; gap: 0; padding-block: 32px 48px; }
+    .faq-answers { display: contents; }
+    .faq > h2 { margin-bottom: 36px; font-size: 30px; line-height: 34px; text-align: center; }
+
+    .demo-note, .faq-note {
+        position: static;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        width: fit-content;
+        height: auto;
+        transform: none;
+    }
+
+    .demo-note { margin: 0 0 4px 8px; }
+    .faq-note { grid-row: 1; gap: 3px; margin: 0 8px 6px auto; }
+    .faq-arrow-wide { display: none; }
+    .faq-arrow-mobile { display: inline; }
+
+    .demo-note .handwritten, .faq-note > span {
+        position: static;
+        transform: rotate(-4deg);
+    }
+
+    .demo-note .ink-arrow, .faq-note .ink-arrow {
+        position: static;
+        flex: none;
+        width: auto;
+        height: 30px;
+        margin-top: 5px;
+    }
+    .demo-note .ink-arrow { height: 48px; margin-top: 7px; }
+    .faq-note .ink-arrow { overflow: visible; }
+    .ink-arrow path { vector-effect: non-scaling-stroke; stroke-width: 1.25; }
+
+    footer { display: grid; place-items: center; }
+    .maker { min-height: 44px; }
 }

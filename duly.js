@@ -39,13 +39,9 @@ async function syncRelease() {
         );
         if (!installer) return;
 
-        const notes = document.querySelector('.version');
         document.querySelector('.download').href = installer.browser_download_url;
-        notes.href = release.html_url;
-        notes.querySelector('.version-number').textContent = release.tag_name;
-        notes.setAttribute('aria-label', `Release notes for Duly version ${version}`);
     } catch {
-        // Keep the bundled release links when the lookup fails.
+        // Keep the bundled installer link when the lookup fails.
     }
 }
 syncRelease();
