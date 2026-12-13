@@ -1,3 +1,21 @@
+const releaseBanner = document.querySelector('.release-banner');
+const releaseNotes = document.querySelector('#release-notes');
+
+releaseBanner.addEventListener('click', event => {
+    if (!releaseNotes.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    releaseNotes.showModal();
+});
+
+releaseNotes.addEventListener('click', event => {
+    if (event.target !== releaseNotes) return;
+    const bounds = releaseNotes.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) {
+        releaseNotes.close();
+    }
+});
+
 const video = document.querySelector('.demo-video');
 const playback = document.querySelector('.demo-toggle');
 const playbackLabel = playback.querySelector('span');
